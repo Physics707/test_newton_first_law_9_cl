@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест по физике — Первый закон Ньютона</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-cyan-300 min-h-screen flex flex-col items-center justify-start p-4">
+  <!-- Начальный экран -->
+  <div id="start-screen" class="w-full max-w-2xl bg-gray-800 p-6 rounded-lg border border-neon-cyan shadow-neon mb-6">
+    <h1 class="text-2xl font-bold neon-text mb-2">Учитель физики: Кунгозин Даулет Багдашұлы</h1>
+    <p class="mb-4">Тест по теме: «Первый закон Ньютона. Инерциальные и неинерциальные системы отсчёта»</p>
+
+    <form id="student-form" class="space-y-4">
+      <div>
+        <label class="block mb-1">ФИ учащегося:</label>
+        <input type="text" id="studentName" required class="w-full p-2 bg-gray-900 border border-neon-cyan rounded text-cyan-300 placeholder:text-gray-500" placeholder="Иванов Иван Иванович">
+      </div>
+
+      <div>
+        <label class="block mb-1">Класс:</label>
+        <select id="classSelect" required class="w-full p-2 bg-gray-900 border border-neon-cyan rounded text-cyan-300">
+          <option value="">— Выберите —</option>
+          <option value="9Б">9Б</option>
+          <option value="9Е">9Е</option>
+          <option value="9Ж">9Ж</option>
+          <option value="9З">9З</option>
+          <option value="9И">9И</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block mb-1">Вариант:</label>
+        <select id="variantSelect" required class="w-full p-2 bg-gray-900 border border-neon-cyan rounded text-cyan-300">
+          <option value="">— Выберите —</option>
+          <option value="1">Вариант 1</option>
+          <option value="2">Вариант 2</option>
+        </select>
+      </div>
+
+      <div class="mt-4 p-3 bg-gray-900 border border-neon-red rounded text-sm">
+        <strong>⚠️ Дисклеймер:</strong> При сворачивании вкладки или переключении на другое приложение тест <strong>автоматически завершится</strong> и будет засчитан как попытка.
+      </div>
+
+      <button type="submit" class="mt-4 w-full py-2 bg-neon-cyan text-black font-bold rounded hover:opacity-90 transition">
+        Начать тест
+      </button>
+    </form>
+  </div>
+
+  <!-- Экран теста -->
+  <div id="test-container" class="hidden w-full max-w-2xl">
+    <div id="timer" class="text-neon-yellow font-mono text-xl mb-2 text-right"></div>
+
+    <div class="progress-bar-container">
+      <div id="progress-bar" class="progress-bar-fill"></div>
+    </div>
+    <div id="progress" class="text-neon-cyan mb-4 text-sm"></div>
+
+    <div id="question" class="bg-gray-800 p-5 rounded-lg border border-neon-cyan mb-4 text-lg"></div>
+    <div id="answers" class="space-y-3 mb-6"></div>
+    <button id="next-btn" disabled class="w-full py-2 bg-neon-cyan text-black font-bold rounded hover:opacity-90 transition">
+      Далее
+    </button>
+  </div>
+
+  <!-- Экран результата -->
+  <div id="result-screen" class="hidden w-full max-w-2xl bg-gray-800 p-6 rounded-lg border border-neon-yellow">
+    <h2 class="text-2xl font-bold mb-4 neon-text">Результаты теста</h2>
+    <div id="result-info" class="space-y-2 text-lg mb-4"></div>
+    <button id="submit-results" class="w-full py-2 bg-neon-red text-black font-bold rounded hover:opacity-90 transition">
+      Отправить результаты
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

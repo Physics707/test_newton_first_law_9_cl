@@ -1,0 +1,95 @@
+/* Неоновая сине-бирюзовая палитра */
+:root {
+  --neon-cyan: #0ff;         /* яркий cyan */
+  --neon-turquoise: #0af;    /* бирюзовый оттенок */
+  --neon-blue: #08f;         /* электрический синий */
+  --neon-yellow: #ff0;
+  --neon-red: #f00;
+}
+
+/* Общая неон-анимация */
+@keyframes neon-pulse {
+  from {
+    text-shadow: 0 0 8px var(--neon-cyan), 0 0 16px var(--neon-cyan);
+  }
+  to {
+    text-shadow: 0 0 12px var(--neon-cyan), 0 0 24px var(--neon-cyan), 0 0 36px var(--neon-blue);
+  }
+}
+
+.neon-text {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan), 0 0 16px var(--neon-cyan);
+  animation: neon-pulse 2s infinite alternate;
+}
+
+/* Границы */
+.border-neon-cyan { border-color: var(--neon-cyan); }
+.border-neon-blue { border-color: var(--neon-blue); }
+.border-neon-red { border-color: var(--neon-red); }
+.border-neon-yellow { border-color: var(--neon-yellow); }
+
+/* Текст */
+.text-neon-cyan { color: var(--neon-cyan); }
+.text-neon-yellow { color: var(--neon-yellow); }
+
+/* Фоны кнопок */
+.bg-neon-cyan { background-color: var(--neon-cyan); }
+.bg-neon-red { background-color: var(--neon-red); }
+
+/* Неон-тень */
+.shadow-neon {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Сброс фокуса */
+input, select, button {
+  outline: none;
+}
+
+/* Прогресс-бар */
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background-color: #222;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(0, 238, 255, 0.6);
+}
+
+/* Варианты ответов */
+.answer-option {
+  padding: 12px;
+  background: #1a202c;
+  border: 1px solid var(--neon-cyan);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #e0f7fa;
+}
+
+.answer-option:hover {
+  background: #2d3748;
+  transform: scale(1.02);
+}
+
+.answer-option.selected {
+  background: rgba(0, 255, 255, 0.15);
+  border-color: var(--neon-turquoise);
+  color: #000;
+  box-shadow: 0 0 12px var(--neon-turquoise), 0 0 18px var(--neon-cyan);
+}
+
+/* Кнопки */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
